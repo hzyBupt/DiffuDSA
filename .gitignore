@@ -1,0 +1,28 @@
+# 忽略Python缓存
+__pycache__/
+*.pyc
+
+# 忽略数据集、模型和输出
+exp/
+exp1/
+exp5/
+exp7/
+exp8/
+wandb/
+exp_gudience1/
+gaussian_noise_levels/
+gaussian_noise_strong/
+gaussian_noise_strong1/
+wt_features/
+exp_gudience2
+
+# 忽略临时文件
+check_fg_bg.py
+check.ipynb
+
+train_sample.sh
+test_sample.sh
+LICENSE
+guss.py
+runners
+exp_vessel_guided

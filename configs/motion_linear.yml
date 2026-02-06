@@ -1,0 +1,129 @@
+data:
+    dataset: "PMUB"
+    train_dataroot: "/ai/data/dataset/fast-ddpm/motion4ddpm_train"
+    # val_dataroot: "/ai/data/dataset/fast-ddpm/ours/ours_test/"
+    # sample_dataroot: "/ai/data/project/0diffusion/Fast-DDPM-main/after_3"
+    val_dataroot: "/ai/data/dataset/fast-ddpm/motion4ddpm_test"
+    # train_dataroot: "/ai/data/dataset/tiantan4_5_motion/dural_986_ddpm/train"
+    sample_dataroot: "/ai/data/dataset/fast-ddpm/ours/ddpm/"
+    # sample_dataroot: "/ai/data/dataset/fast-ddpm/ours/test/ddpm/"
+    image_size: 256
+    channels: 1
+    logit_transform: false
+    uniform_dequantization: false
+    gaussian_dequantization: false
+    random_flip: true
+    rescaled: true
+    num_workers: 8
+
+
+# model:
+#     dropout: 0.0
+#     var_type: fixedsmall
+#     ema_rate: 0.999
+#     ema: True
+#     resamp_with_conv: True
+
+model:
+    name: "defult"
+    type: "sg"
+    in_channels: 2
+    out_ch: 1
+    ch: 128
+    ch_mult: [1, 1, 2, 2, 4, 4]
+    num_res_blocks: 2
+    attn_resolutions: [16,]
+    dropout: 0.0
+    var_type: fixedsmall
+    ema_rate: 0.999
+    ema: True
+    resamp_with_conv: True
+    pretrained_path: "/ai/data/project/0diffusion/Fast-DDPM-main/exp7/logs/Fast-DDPM_experiments/ckpt.pth"  # 预训练
+
+#################
+#WTConv
+#################
+model_guidence:
+    name: "guidence1"
+    type: "vessel_guided"
+    in_channels: 2
+    out_ch: 1
+    ch: 128              # ↓ 减少基通道
+    ch_mult: [1, 1, 2, 2, 4, 4]   # ↓ 减层数
+    num_res_blocks: 2   # ↓ 减少堆叠
+    attn_resolutions: []  # ↓ 只保留中层注意力
+    dropout: 0.0
+    var_type: fixedsmall
+    ema_rate: 0.999
+    ema: True
+    resamp_with_conv: False
+
+# 选择使用哪个模型
+# name: "guidence1"   # 或 "default"
+
+# model:
+#     guidence1:
+#         type: "sg"
+#         in_channels: 2
+#         out_ch: 1
+#         ch: 128
+#         ch_mult: [1, 1, 2, 2, 4, 4]
+#         num_res_blocks: 2
+#         attn_resolutions: []
+#         dropout: 0.0
+#         var_type: fixedsmall
+#         ema_rate: 0.999
+#         ema: true
+#         resamp_with_conv: false
+
+#     default:
+#         type: "sg"
+#         in_channels: 2
+#         out_ch: 1
+#         ch: 128
+#         ch_mult: [1, 1, 2, 2, 4, 4]
+#         num_res_blocks: 2
+#         attn_resolutions: [16]
+#         dropout: 0.0
+#         var_type: fixedsmall
+#         ema_rate: 0.999
+#         ema: true
+#         resamp_with_conv: true
+#         pretrained_path: "/ai/data/project/0diffusion/Fast-DDPM-main/exp7/logs/Fast-DDPM_experiments/ckpt.pth"
+
+
+diffusion:
+    beta_schedule: linear
+    beta_start: 0.0001
+    beta_end: 0.02
+    num_diffusion_timesteps: 1000
+
+training:
+    batch_size: 16
+    n_epochs: 10000
+    n_iters: 5000000
+    snapshot_freq: 200000
+    validation_freq: 5000000000
+
+sampling:
+    batch_size: 8
+    # ckpt_id: [1300000]
+    ckpt_id: [700000]
+    last_only: True
+
+sampling_inter:
+    batch_size: 59
+    last_only: True
+
+sampling_fid:
+    batch_size: 2
+    last_only: True
+
+optim:
+    weight_decay: 0.000
+    optimizer: "Adam"
+    lr: 0.0001
+    beta1: 0.9
+    amsgrad: false
+    eps: 0.00000001
+    grad_clip: 1.0

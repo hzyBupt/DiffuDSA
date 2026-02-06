@@ -1,0 +1,34 @@
+{
+    // 使用 IntelliSense 了解相关属性。 
+    // 悬停以查看现有属性的描述。
+    // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+
+        {
+            "name": "fast_ddpm_main.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "/ai/data/project/0diffusion/Fast-DDPM-main/fast_ddpm_main.py",
+            "console": "integratedTerminal",
+            // python fast_ddpm_main.py --config motion_linear.yml --dataset MOTION --name guidence1 --exp exp_gudience2 --doc Fast-DDPM_experiments --scheduler_type uniform --timesteps 100
+            "args": [
+                "--config", "motion_linear.yml",
+                "--dataset", "MOTION",
+                "--name","guidence1",
+                "--suffixes","ours_1200000",
+                "--exp", "exp_gudience1",
+                "--doc", "Fast-DDPM_experiments",
+                "--sample",
+                "--fid",
+                "--scheduler_type", "uniform",
+                "--timesteps", "100",
+                // "--pretrained","True",
+                // "--resume_training"
+                // "--resume_training"
+                // "--use_pretrained", 
+
+            ]
+        }
+    ]
+}
