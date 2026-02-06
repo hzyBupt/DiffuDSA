@@ -33,12 +33,12 @@ conda env create -f environment.yml
 
 ## Training
 ```
-python fast_ddpm_main.py --config motion_linear.yml --dataset MOTION --exp exp5 --doc Fast-DDPM_experiments --scheduler_type uniform --timesteps 100
+python fast_ddpm_main.py --config motion_linear.yml --dataset MOTION --exp exp5 --doc DiffuDSA --scheduler_type uniform --timesteps 100
 ```
 
 ## Testing
 ```
-python fast_ddpm_main.py --config motion_linear.yml --dataset MOTION --exp exp5 --doc Fast-DDPM_experiments --sample --fid --scheduler_type uniform --timesteps 100
+python fast_ddpm_main.py --config motion_linear.yml --dataset MOTION --exp exp5 --doc DiffuDSA --sample --fid --scheduler_type uniform --timesteps 100
 ```
 The checkpoints and results will be released soon.
 
