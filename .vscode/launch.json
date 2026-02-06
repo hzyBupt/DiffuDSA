@@ -11,24 +11,6 @@
             "request": "launch",
             "program": "/ai/data/project/0diffusion/Fast-DDPM-main/fast_ddpm_main.py",
             "console": "integratedTerminal",
-            // python fast_ddpm_main.py --config motion_linear.yml --dataset MOTION --name guidence1 --exp exp_gudience2 --doc Fast-DDPM_experiments --scheduler_type uniform --timesteps 100
-            "args": [
-                "--config", "motion_linear.yml",
-                "--dataset", "MOTION",
-                "--name","guidence1",
-                "--suffixes","ours_1200000",
-                "--exp", "exp_gudience1",
-                "--doc", "Fast-DDPM_experiments",
-                "--sample",
-                "--fid",
-                "--scheduler_type", "uniform",
-                "--timesteps", "100",
-                // "--pretrained","True",
-                // "--resume_training"
-                // "--resume_training"
-                // "--use_pretrained", 
-
-            ]
         }
     ]
 }
