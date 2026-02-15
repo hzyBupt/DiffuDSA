@@ -25,9 +25,6 @@ The dataset will be released soon.
 ## Environment
 
 ```
-git clone https://github.com/hzyBupt/difffusion-DSA
-```
-```
 conda env create -f environment.yml
 ```
 
