@@ -83,7 +83,7 @@ The public DSA datasets integrated in our study can be obtained directly from th
 - **FPDSA**: 34 DIAS-disjoint held-out test images used for external restoration evaluation (Table II); the 106-training / 34-test split is used exclusively for downstream vessel segmentation (Table IV).
 
 ### 2. Institutional Clinical DSA Data
-The retrospectively collected institutional clinical DSA cohort from Beijing Tiantan Hospital (ethical approval `KY2022-077-02`; 116 patients split strictly at the patient level into 61 training, 8 validation, and 47 held-out test patients) cannot be redistributed openly due to patient privacy and institutional governance regulations. De-identified clinical data may be requested for academic research by contacting the corresponding authors, subject to institutional ethics committee review and a standard data-use agreement.
+The retrospectively collected institutional clinical DSA cohort from Beijing Tiantan Hospital (116 patients split strictly at the patient level into 61 training, 8 validation, and 47 held-out test patients) cannot be redistributed openly due to patient privacy. De-identified clinical data may be requested for academic research by contacting the corresponding authors, subject to institutional ethics committee review and a standard data-use agreement.
 
 ### 3. Expected Directory Format
 The paired DSA loader (`datasets/LDFDCT.py`) recursively matches triplets by filename suffix:
