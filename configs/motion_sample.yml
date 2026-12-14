@@ -1,8 +1,8 @@
 data:
-    dataset: "LDFDCT"
-    train_dataroot: "/ai/data/dataset/fast-ddpm/LD_FD_CT_train"
-    val_dataroot: "/ai/data/dataset/fast-ddpm/PMUB-val"
-    sample_dataroot: "/ai/data/dataset/fast-ddpm/LD_FD_CT_test"
+    dataset: "MOTION"
+    train_dataroot: "./sample_data/demo_train"
+    val_dataroot: "./sample_data/demo_test"
+    sample_dataroot: "./sample_data/demo_test"
     image_size: 256
     channels: 1
     logit_transform: false
@@ -10,21 +10,22 @@ data:
     gaussian_dequantization: false
     random_flip: true
     rescaled: true
-    num_workers: 8
+    num_workers: 2
 
 model:
+    name: "guidence1"
     type: "sg"
     in_channels: 2
     out_ch: 1
     ch: 128
     ch_mult: [1, 1, 2, 2, 4, 4]
     num_res_blocks: 2
-    attn_resolutions: [16,]
+    attn_resolutions: []
     dropout: 0.0
     var_type: fixedsmall
     ema_rate: 0.999
     ema: True
-    resamp_with_conv: True
+    resamp_with_conv: False
 
 diffusion:
     beta_schedule: linear
@@ -33,29 +34,26 @@ diffusion:
     num_diffusion_timesteps: 1000
 
 training:
-    batch_size: 8
-    n_epochs: 10000
-    n_iters: 5000000
-    snapshot_freq: 100000
-    validation_freq: 5000000000
+    batch_size: 2
+    n_epochs: 10
+    n_iters: 100
+    snapshot_freq: 50
+    validation_freq: 50
+    pretrained: False
 
 sampling:
-    batch_size: 8
-    ckpt_id: [100000, 200000, 300000, 400000, 500000, 600000, 700000, 800000, 900000, 1000000, 1500000, 2000000]
-    last_only: True
-
-sampling_inter:
-    batch_size: 59
+    batch_size: 2
     last_only: True
 
 sampling_fid:
-    batch_size: 128
+    batch_size: 2
     last_only: True
 
 optim:
     weight_decay: 0.000
     optimizer: "Adam"
-    lr: 0.00002
+    lr: 0.0001
     beta1: 0.9
     amsgrad: false
     eps: 0.00000001
+    grad_clip: 1.0
