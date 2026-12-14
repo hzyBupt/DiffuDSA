@@ -10,7 +10,7 @@ Digital subtraction angiography (DSA) is an important biomedical imaging modalit
   <img src="dataset.png" width="85%">
 </div>
 
-The dataset will be released soon.
+The clinical data are available upon reasonable academic request subject to ethics review.
 
 # Usage
 
